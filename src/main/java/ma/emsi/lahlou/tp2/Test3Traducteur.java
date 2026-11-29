@@ -27,7 +27,9 @@ public class Test3Traducteur {
 
         // Template avec 1 paramètre : le texte à traduire.
         PromptTemplate template1 = PromptTemplate.from("Traduis le texte suivant en anglais : {{texte}}");
-        Prompt prompt1 = template1.apply("Le chat de Pierre dort sur le canapé depuis ce matin.");
+        // Avec un seul paramètre, apply(Object) exige une variable nommée "it" :
+        // on passe donc par une Map pour garder le nom "texte".
+        Prompt prompt1 = template1.apply(Map.of("texte", "Le chat de Pierre dort sur le canapé depuis ce matin."));
         System.out.println("Prompt   : " + prompt1.text());
         System.out.println("Réponse  : " + model.chat(prompt1.text()));
         System.out.println("--------------------------------------------------");

@@ -50,8 +50,8 @@ public class Test4Embeddings {
                 .apiKey(cle)
                 .modelName("gemini-embedding-001")
                 .taskType(GoogleGenAiEmbeddingModel.TaskTypeEnum.SEMANTIC_SIMILARITY)
-                // 100 ms était trop court : augmenté à 2 s.
-                .timeout(Duration.ofMillis(2000))
+                // 100 ms puis 2 s étaient trop courts (TimeoutException) : augmenté à 10 s.
+                .timeout(Duration.ofSeconds(10))
                 .build();
         System.out.println("===== Modèle externe gemini-embedding-001 =====");
         afficherSimilarites(modeleGoogle);
