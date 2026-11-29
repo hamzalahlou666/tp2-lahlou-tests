@@ -2,7 +2,10 @@ package ma.emsi.lahlou.tp2;
 
 import dev.langchain4j.data.embedding.Embedding;
 import dev.langchain4j.model.embedding.EmbeddingModel;
-import dev.langchain4j.model.embedding.onnx.bgesmallenv15.BgeSmallEnV15EmbeddingModel;
+// Depuis l'ajout de easy-rag (test 5), la dépendance bge-small-en-v15 est en commentaire dans pom.xml.
+// On utilise la version "quantized" du même modèle, fournie par easy-rag.
+// import dev.langchain4j.model.embedding.onnx.bgesmallenv15.BgeSmallEnV15EmbeddingModel;
+import dev.langchain4j.model.embedding.onnx.bgesmallenv15q.BgeSmallEnV15QuantizedEmbeddingModel;
 import dev.langchain4j.model.google.genai.GoogleGenAiEmbeddingModel;
 import dev.langchain4j.store.embedding.CosineSimilarity;
 
@@ -32,7 +35,8 @@ public class Test4Embeddings {
 
     public static void main(String[] args) {
         // Modèle intégré : ne coûte aucun token mais adapté surtout à l'anglais.
-        EmbeddingModel modeleIntegre = new BgeSmallEnV15EmbeddingModel();
+        // EmbeddingModel modeleIntegre = new BgeSmallEnV15EmbeddingModel();
+        EmbeddingModel modeleIntegre = new BgeSmallEnV15QuantizedEmbeddingModel();
         System.out.println("===== Modèle intégré BgeSmallEnV15 =====");
         afficherSimilarites(modeleIntegre);
 

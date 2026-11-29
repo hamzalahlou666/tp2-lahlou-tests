@@ -36,10 +36,17 @@
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-google-genai</artifactId>
         </dependency>
-        <!-- Modèle d'embeddings intégré (test 4). -->
+        <!-- Modèle d'embeddings intégré (test 4).
+             Mis en commentaire pour éviter un conflit avec le modèle d'embeddings utilisé par easy-rag.
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-embeddings-bge-small-en-v15</artifactId>
+        </dependency>
+        -->
+        <!-- RAG facile (tests 5 et 6). -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-easy-rag</artifactId>
         </dependency>
         <!-- Logging -->
         <dependency>
