@@ -35,7 +35,7 @@ public class Test6Rag2 {
     // Température basse pour le RAG.
     ChatModel model = GoogleGenAiChatModel.builder()
         .apiKey(llmKey)
-        .modelName("gemini-3.5-flash")
+        .modelName("gemini-3.5-flash-lite") // gemini-3.5-flash : quota gratuit journalier dépassé
         .temperature(0.3)
         .build();
 

@@ -23,7 +23,7 @@ public class Test7Outils {
 
         ChatModel model = GoogleGenAiChatModel.builder()
                 .apiKey(cle)
-                .modelName("gemini-3.5-flash")
+                .modelName("gemini-3.5-flash-lite") // gemini-3.5-flash : quota gratuit journalier dépassé
                 .temperature(0.3)
                 // Logging des requêtes et des réponses échangées avec le LLM
                 .logRequests(true)

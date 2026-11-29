@@ -34,7 +34,7 @@ public class Test5Rag1 {
     // et il est donc logique de diminuer la température.
     ChatModel model = GoogleGenAiChatModel.builder()
         .apiKey(llmKey)
-        .modelName("gemini-3.5-flash")
+        .modelName("gemini-3.5-flash-lite") // gemini-3.5-flash : quota gratuit journalier dépassé
         .temperature(0.3)
         .build();
 
